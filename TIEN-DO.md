@@ -44,4 +44,5 @@ Chưa có.
 - Dựng bản React trong `frontend/`, so với bản cũ bằng cùng dữ liệu giả thì cho kết quả giống nhau.
 - Làm backend: đăng ký bằng mã mời, đăng nhập, lưu từng mục có số phiên bản. Kiểm thử với PostgreSQL 16.
 - Nối giao diện với backend: đăng nhập, đồng bộ, hỏi khi hai máy cùng sửa một mục. Chạy thử với ba trình duyệt, tắt backend rồi bật lại.
+- Chuẩn bị đưa lên mạng: thêm `render.yaml`, backend nhận nguyên chuỗi kết nối của Neon qua `DATABASE_URL`.
 - Sửa lỗi: dời hoặc bỏ phần thiếu của một việc rồi xếp lại thì mất luôn phần còn lại của việc đó. Thêm 2 bài kiểm thử.

@@ -20,10 +20,10 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
 /** Chạy cả ứng dụng với PostgreSQL thật. Các bài này XÓA HẾT dữ liệu, nên cần một database riêng để thử. */
-@EnabledIfEnvironmentVariable(named = "TEST_DB_URL", matches = ".+", disabledReason = "Cần TEST_DB_URL trỏ tới một database trống để thử")
+@EnabledIfEnvironmentVariable(named = "TEST_DATABASE_URL", matches = ".+", disabledReason = "Cần TEST_DATABASE_URL trỏ tới một database trống để thử")
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
-    "spring.config.import=", "spring.datasource.url=${TEST_DB_URL}", "spring.datasource.username=${TEST_DB_USER}", "spring.datasource.password=${TEST_DB_PASSWORD}",
-    "app.jwt-secret=chi-dung-khi-kiem-thu-0123456789abcdef", "app.invite-code=ma-moi-thu", "app.frontend-origin=http://web.test"})
+    "spring.config.import=", "DATABASE_URL=${TEST_DATABASE_URL}",
+    "app.jwt-secret=chi-dung-khi-kiem-thu-0123456789abcdef", "app.invite-code=ma-moi-thu", "app.frontend-origin=http://web.test/, http://web2.test"})
 class ApiTest {
     record Res(int status, JsonNode body) {}
 
@@ -180,7 +180,7 @@ class ApiTest {
 
     @Test
     void chiNhanYeuCauTuDiaChiFrontend() throws Exception {
-        for (var x : new String[][] {{"http://web.test", "200"}, {"http://la.test", "403"}}) {
+        for (var x : new String[][] {{"http://web.test", "200"}, {"http://web2.test", "200"}, {"http://la.test", "403"}}) {
             var r = sendPreflight(x[0]);
             assertThat(r.statusCode()).isEqualTo(Integer.parseInt(x[1]));
         }
