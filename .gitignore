@@ -1,4 +1,5 @@
 node_modules/
+dist/
 .env
 .env.*
 # File sao lưu xuất từ app: có dữ liệu cá nhân
