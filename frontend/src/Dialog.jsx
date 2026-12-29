@@ -4,15 +4,17 @@ import { dName, dShort, money } from './format.js';
 import { ui, day } from './store.js';
 import { closeDialog, custDay, custKey, deleteCust, openForm } from './actions.js';
 import { FORMS } from './forms.jsx';
+import { ACCOUNT_DIALOGS } from './Account.jsx';
+import { cancelChoice } from './sync.js';
 
 export default function Dialog() {
-  const ref = useRef(null), d = ui.dialog;
+  const ref = useRef(null), d = ui.dialog, Account = d && ACCOUNT_DIALOGS[d.name];
   useEffect(() => {
     if (d && !ref.current.open) ref.current.showModal();
     if (!d && ref.current.open) ref.current.close();
   }, [d]);
-  return <dialog id="dlg" ref={ref} aria-labelledby="dt" onClose={() => ui.dialog && closeDialog()}>
-    {d && (d.name === 'custs' ? <CustList /> : <Form key={d.name + d.arg} {...d} />)}
+  return <dialog id="dlg" ref={ref} aria-labelledby="dt" onClose={() => { if (ui.dialog) { cancelChoice(); closeDialog(); } }}>
+    {d && (d.name === 'custs' ? <CustList /> : Account ? <Account key={d.name} /> : <Form key={d.name + d.arg} {...d} />)}
   </dialog>;
 }
 

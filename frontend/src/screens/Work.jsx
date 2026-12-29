@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { hm, dur, ofType } from '../engine.js';
 import { KIND, PRI, dayTxt, atTxt, dName, dShort, today } from '../format.js';
 import { getDocs, cfg, nextAt } from '../store.js';
+import { AccountSection } from '../Account.jsx';
 import { openForm, exportData, importData } from '../actions.js';
 
 export default function Work() {
@@ -46,6 +47,7 @@ export default function Work() {
         <button onClick={() => openForm('busy', b.id)}>Sửa</button>
       </li>)}{!c.busy.length && <li className="mut">Giờ học, giờ làm cố định hằng tuần.</li>}</ul>
     </section>
+    <AccountSection />
     <section>
       <h2>Sao lưu</h2><p className="mut sm" style={{ margin: '6px 0 12px' }}>Tải một file về máy để phòng khi cần.</p>
       <div className="row">

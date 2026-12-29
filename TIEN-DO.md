@@ -3,17 +3,18 @@
 Cập nhật lần cuối: 29/12/2026
 
 ## Đang ở đâu
-Bản React trong `frontend/` đã có đủ tính năng của bản một file, dữ liệu vẫn lưu trong trình duyệt. Backend trong `backend/` đã có tài khoản và lưu dữ liệu, nhưng giao diện chưa gọi tới. Chưa đưa lên mạng.
+Bản React trong `frontend/` có đủ tính năng của bản một file, thêm đăng nhập và đồng bộ qua backend trong `backend/`. Chưa đưa lên mạng.
 
 ## Việc tiếp theo
-- [ ] Tạo repo GitHub, đẩy code lên
+- [x] Tạo repo GitHub, đẩy code lên
 - [x] Bước 1: giao diện React
 - [x] Bước 2: backend Spring Boot và database PostgreSQL, có đăng nhập
-- [ ] Bước 3: đồng bộ dữ liệu, báo khi hai máy cùng sửa một mục
+- [x] Bước 3: đồng bộ dữ liệu, báo khi hai máy cùng sửa một mục
 - [ ] Bước 4: chuyển dữ liệu từ app cũ sang (Xuất dữ liệu, rồi Nhập dữ liệu)
 - [ ] Bước 5: đưa lên Cloudflare Pages, Render, Neon, mở thử trên điện thoại
 
 ## Để sau
+- [ ] Quên mật khẩu, đổi mật khẩu
 - [ ] Kéo thả để đổi giờ
 - [ ] Thông báo nhắc giờ
 - [ ] Cài lên màn hình chính, mở được khi mất mạng
@@ -42,4 +43,5 @@ Chưa có.
 - Tạo dự án từ bản đang dùng.
 - Dựng bản React trong `frontend/`, so với bản cũ bằng cùng dữ liệu giả thì cho kết quả giống nhau.
 - Làm backend: đăng ký bằng mã mời, đăng nhập, lưu từng mục có số phiên bản. Kiểm thử với PostgreSQL 16.
+- Nối giao diện với backend: đăng nhập, đồng bộ, hỏi khi hai máy cùng sửa một mục. Chạy thử với ba trình duyệt, tắt backend rồi bật lại.
 - Sửa lỗi: dời hoặc bỏ phần thiếu của một việc rồi xếp lại thì mất luôn phần còn lại của việc đó. Thêm 2 bài kiểm thử.
