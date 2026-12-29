@@ -14,6 +14,8 @@ Bản mới, `frontend/src/`:
 - `store.js`: dữ liệu, lưu trữ, hoàn tác. `actions.js`: việc xảy ra khi bấm nút.
 - `screens/`: 4 màn hình. `forms.jsx`: các biểu mẫu. `advice.js`: lời khuyên. `backup.js`: đọc và ghi file sao lưu.
 
+Backend, `backend/`: xem `backend/README.md` (cách chạy, API, kiểm thử). Đổi bảng thì thêm file `V2__….sql` trong `db/migration`, không sửa file đã chạy.
+
 Bản cũ:
 - `engine.js`: xếp lịch và thống kê. Hàm thuần, không đụng tới giao diện. Hàm chính là `plan()`.
 - `index.html`: giao diện, lưu trữ, đồng bộ.
@@ -21,11 +23,12 @@ Bản cũ:
 
 ## Lệnh
 - Bản mới: vào `frontend`, chạy `npm install` một lần, rồi `npm run dev`, mở http://localhost:5173
+- Backend: vào `backend`, chạy `.\mvnw.cmd spring-boot:run`, địa chỉ http://localhost:8080
 - Bản cũ: `npm run dev` ở thư mục gốc, mở http://localhost:5500
 - Kiểm thử: `npm test` (ở thư mục gốc chạy cả hai bản)
 
 ## Công nghệ
-- Frontend: React + Vite, JavaScript. Backend (chưa làm): một ứng dụng Spring Boot, Java 21, Maven. Database: PostgreSQL.
+- Frontend: React + Vite, JavaScript. Backend: một ứng dụng Spring Boot, Java 21, Maven. Database: PostgreSQL.
 - Không tự ý thêm framework hay thư viện, hỏi trước.
 - Dữ liệu hiện ở localStorage, khóa `lich-ngay-v1`. Kế hoạch: đồng bộ qua backend. Frontend đặt ở Cloudflare Pages, backend ở Render, database ở Neon.
 - Xếp lịch chạy trong trình duyệt, không chuyển sang backend. Các mục chưa gửi lên máy chủ được ghi trong `dirty` ở `store.js`.
