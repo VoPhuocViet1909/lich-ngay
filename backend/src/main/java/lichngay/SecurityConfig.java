@@ -45,7 +45,8 @@ class SecurityConfig {
     @Bean
     CorsConfigurationSource corsConfigurationSource(@Value("${app.frontend-origin}") List<String> origins) {
         var c = new CorsConfiguration();
-        c.setAllowedOrigins(origins);
+        // Trình duyệt gửi địa chỉ không có dấu / ở cuối
+        c.setAllowedOrigins(origins.stream().map(o -> o.strip().replaceAll("/+$", "")).toList());
         c.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE"));
         c.setAllowedHeaders(List.of("Authorization", "Content-Type"));
         c.setMaxAge(Duration.ofHours(1));

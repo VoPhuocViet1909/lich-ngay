@@ -33,6 +33,7 @@ Bản cũ:
 - Không tự ý thêm framework hay thư viện, hỏi trước.
 - Dữ liệu hiện ở localStorage, khóa `lich-ngay-v1`. Chưa đăng nhập thì dữ liệu chỉ ở máy này. Đăng nhập rồi thì đồng bộ qua backend. Kế hoạch đưa lên mạng: frontend đặt ở Cloudflare Pages, backend ở Render, database ở Neon.
 - Xếp lịch chạy trong trình duyệt, không chuyển sang backend. Mục chưa gửi lên máy chủ được ghi trong `dirty`, chỉ sửa dữ liệu qua `put()` và `del()` ở `store.js`.
+- `render.yaml`: cấu hình để Render tạo backend. Mỗi lần `main` đổi, Render và Cloudflare tự đưa bản mới lên.
 - Địa chỉ backend: `VITE_API_URL`. Chạy trên máy thì mặc định là http://localhost:8080. Bản dựng không có địa chỉ này thì ẩn phần tài khoản.
 
 ## Quy tắc

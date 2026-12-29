@@ -8,14 +8,14 @@ Cần JDK 21 trở lên. Không cần cài Maven.
 
 1. Có một database PostgreSQL trống, ở Neon hoặc trên máy.
 2. Chép file mẫu rồi điền giá trị thật: `Copy-Item .env.example .env`
-   - Với Neon, `DB_URL` có dạng `jdbc:postgresql://TÊN-MÁY-CHỦ/TÊN-DATABASE?sslmode=require`. Tên và mật khẩu để ở `DB_USER`, `DB_PASSWORD`. Dùng địa chỉ kết nối trực tiếp (không có chữ `-pooler`).
+   - `DATABASE_URL`: chép nguyên chuỗi `postgresql://…` ở Neon, không cần tách ra.
    - Tạo `JWT_SECRET`: `$b = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Convert]::ToBase64String($b)`
 3. Chạy: `.\mvnw.cmd spring-boot:run`. Bảng được tạo tự động ở lần chạy đầu.
 4. Mở http://localhost:8080/api/health, thấy `{"status":"ok"}` là được.
 
 ## Kiểm thử
 
-`.\mvnw.cmd test`. Các bài gọi API cần thêm một database riêng để thử, vì chúng **xóa hết dữ liệu**. Đặt `TEST_DB_URL`, `TEST_DB_USER`, `TEST_DB_PASSWORD` trỏ tới database đó. Không đặt thì các bài này được bỏ qua.
+`.\mvnw.cmd test`. Các bài gọi API cần thêm một database riêng để thử, vì chúng **xóa hết dữ liệu**. Đặt `TEST_DATABASE_URL` trỏ tới database đó. Không đặt thì các bài này được bỏ qua.
 
 ## API
 
