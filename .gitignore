@@ -1,6 +1,9 @@
 node_modules/
+dist/
+target/
 .env
 .env.*
+!.env.example
 # File sao lưu xuất từ app: có dữ liệu cá nhân
 lich-ngay-*.json
 .claude/settings.local.json
